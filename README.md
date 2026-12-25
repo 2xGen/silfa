@@ -30,4 +30,4 @@ Tour cards and guide pages use listing photos from the Viator Partner API, label
 
 ## Deploy later
 
-Use `silfrafissure` as the project root, Node 22.x and the Next.js preset. Connect `silfrafissure.org` when ready. Preview deployments disallow crawling; production allows it.
+Use `silfrafissure` as the project root, Node 22.x and the Next.js preset. Connect `silfrafissure.org` when ready. Preview deployments disallow crawling; production allows it. Enable Web Analytics on the Vercel project so `<Analytics />` can count visitors and page views.
