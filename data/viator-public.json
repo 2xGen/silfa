@@ -1,0 +1,252 @@
+{
+  "importedAt": "2026-12-25T12:18:26.865Z",
+  "products": {
+    "50287P18": {
+      "productCode": "50287P18",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Snorkel-With-The-Trolls-Day-Tour-to-Silfra-Glacial-Fissure/d905-50287P18?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 180,
+        "toMinutes": 180
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9169335,
+        "count": 3744
+      }
+    },
+    "39217P7": {
+      "productCode": "39217P7",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Silfra-Snorkeling-Tour-Self-Drive/d905-39217P7?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 150,
+        "toMinutes": 150
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9450655,
+        "count": 5188
+      }
+    },
+    "5590P56": {
+      "productCode": "5590P56",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Small-Group-Snorkeling-Experience-at-Silfra-Fissure-in-Thingvellir-National-Park/d905-5590P56?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 180,
+        "toMinutes": 180
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.7296295,
+        "count": 810
+      }
+    },
+    "5590AAITB": {
+      "productCode": "5590AAITB",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Snorkeling-in-Thingvellir-National-Park-from-Reykjavik/d905-5590AAITB?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 330,
+        "toMinutes": 330
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.6769233,
+        "count": 520
+      }
+    },
+    "54996P16": {
+      "productCode": "54996P16",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Self-drive-Drysuit-Snorkeling-in-Silfra-with-Underwater-Photos/d905-54996P16?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 300,
+        "toMinutes": 300
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.8851805,
+        "count": 749
+      }
+    },
+    "54996P15": {
+      "productCode": "54996P15",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Self-drive-Wetsuit-Snorkeling-in-Silfra-with-Underwater-Photos/d905-54996P15?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 300,
+        "toMinutes": 300
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9469695,
+        "count": 132
+      }
+    },
+    "5590LAVA": {
+      "productCode": "5590LAVA",
+      "productUrl": "https://www.viator.com/tours/South-Iceland/Day-Trip-from-Reykjavik-Small-Group-Silfra-Snorkeling-and-Lava-Caving-Adventure/d24828-5590LAVA?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 600,
+        "toMinutes": 600
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.6613755,
+        "count": 189
+      }
+    },
+    "54996P5": {
+      "productCode": "54996P5",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Wetsuit-Snorkeling-in-Silfra/d905-54996P5?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 180,
+        "toMinutes": 180
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.920103,
+        "count": 388
+      }
+    },
+    "39217P5": {
+      "productCode": "39217P5",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Diving-Silfra-Day-Tour/d905-39217P5?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 180,
+        "toMinutes": 180
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9689384,
+        "count": 2157
+      }
+    },
+    "5590P59": {
+      "productCode": "5590P59",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/4-Hour-Small-Group-Diving-Tour-from-Thingvellir-National-Park/d905-5590P59?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 240,
+        "toMinutes": 240
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.728745,
+        "count": 247
+      }
+    },
+    "54996P4": {
+      "productCode": "54996P4",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Small-Group-Silfra-Drysuit-Snorkeling-Experience-from-Reykjavik/d905-54996P4?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 180,
+        "toMinutes": 180
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.8834534,
+        "count": 1390
+      }
+    },
+    "50287P21": {
+      "productCode": "50287P21",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Golden-Circle-with-Snorkel-in-Silfra-From-Reykjavik/d905-50287P21?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 600,
+        "toMinutes": 600
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9039736,
+        "count": 604
+      }
+    },
+    "5590P38": {
+      "productCode": "5590P38",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Silfra-Diving-Day-Trip-in-Thingvellier-National-Park-from-Reykjavik/d905-5590P38?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 360,
+        "toMinutes": 360
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.6031747,
+        "count": 126
+      }
+    },
+    "5590285P1": {
+      "productCode": "5590285P1",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Snorkel-in-Silfra-between-Tectonic-Plates-When-quality-matters/d905-5590285P1?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 150,
+        "toMinutes": 150
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9852943,
+        "count": 68
+      }
+    },
+    "54996P21": {
+      "productCode": "54996P21",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Cold-and-Hot-Adventure-and-Spa-Tour-Silfra-and-Sky-Lagoon-self-drive/d905-54996P21?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 450,
+        "toMinutes": 450
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.9473686,
+        "count": 38
+      }
+    },
+    "5502646P29": {
+      "productCode": "5502646P29",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Combo-Tour-Private-Golden-Circle-and-Silfra-Snorkeling-Adventure/d905-5502646P29?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 660,
+        "toMinutes": 660
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 5,
+        "count": 1
+      }
+    },
+    "5496798P14": {
+      "productCode": "5496798P14",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Private-Tour-from-Reykjavik-Golden-Circle-and-Snorkeling-in-Silfra/d905-5496798P14?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 600,
+        "toMinutes": 600
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 5,
+        "count": 4
+      }
+    },
+    "54996P22": {
+      "productCode": "54996P22",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Above-and-Below-Fly-Over-Iceland-and-Silfra-Snorkeling-self-drive/d905-54996P22?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 450,
+        "toMinutes": 450
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.766667,
+        "count": 30
+      }
+    },
+    "54996P23": {
+      "productCode": "54996P23",
+      "productUrl": "https://www.viator.com/tours/Reykjavik/Private-Silfra-Snorkeling-with-Underwater-Photos-meet-on-location/d905-54996P23?mcid=42383&pid=P00276441&medium=api&api_version=2.0",
+      "duration": {
+        "fromMinutes": 150,
+        "toMinutes": 150
+      },
+      "fromPrice": null,
+      "rating": {
+        "score": 4.964467,
+        "count": 197
+      }
+    }
+  }
+}

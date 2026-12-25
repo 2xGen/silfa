@@ -1,0 +1,235 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const root = new URL('../', import.meta.url);
+const projectRoot = decodeURIComponent(root.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const selected = JSON.parse(await readFile(join(projectRoot, '.viator-cache/selected-snapshot.json'), 'utf8'));
+const review = JSON.parse(await readFile(join(projectRoot, '.viator-cache/review.json'), 'utf8'));
+const byCode = new Map(review.map((item) => [item.productCode, item]));
+
+const editorial = {
+  '50287P18': {
+    id: 'troll-self-drive-photos',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared self-drive snorkeling tour at Silfra with a drysuit, thermal undersuit and free GoPro photos. Guests meet at Thingvellir and arrange their own transport.',
+    confirm: 'Confirm the Thingvellir meeting point, medical form and that you can reach Silfra without operator pickup.',
+  },
+  '39217P7': {
+    id: 'diveis-meet-snorkel',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'self-drive',
+    photos: 'excluded',
+    combo: 'none',
+    description: 'A shared meet-on-location snorkeling tour with a drysuit, heated changing van and Silfra entrance fee. Souvenir photos are listed as available to purchase.',
+    confirm: 'Confirm parking at P5, the medical form and that photos are not included in the tour price.',
+  },
+  '5590P56': {
+    id: 'arctic-meet-snorkel-photos',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared small-group snorkeling tour that meets in Thingvellir. The listing includes a drysuit, entrance fees and complimentary underwater photos. Transfer from Reykjavík is not included.',
+    confirm: 'Confirm the Silfra parking-lot meeting time and that Reykjavík transfer is not included.',
+  },
+  '5590AAITB': {
+    id: 'arctic-reykjavik-snorkel-photos',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'reykjavik',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared snorkeling tour with Reykjavík pickup and return, a drysuit and complimentary underwater photos. The listing limits the group to 6 guests per guide.',
+    confirm: 'Confirm the Reykjavík pickup location, medical handbook requirements and group size.',
+  },
+  '54996P16': {
+    id: 'vikings-reykjavik-drysuit',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'reykjavik',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared drysuit snorkeling tour with Reykjavík pickup and drop-off, plus underwater photos. The listing title names this as a drysuit tour from Reykjavík.',
+    confirm: 'Confirm the Reykjavík pickup point, medical form and that this listing is the drysuit option.',
+  },
+  '54996P15': {
+    id: 'vikings-reykjavik-wetsuit',
+    activity: 'snorkel',
+    suit: 'wetsuit',
+    meeting: 'reykjavik',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared wetsuit snorkeling tour with Reykjavík pickup and drop-off, plus underwater photos. Guests are asked to bring a swimsuit and towel.',
+    confirm: 'Confirm the Reykjavík pickup point and that this listing is the wetsuit option.',
+  },
+  '54996P5': {
+    id: 'vikings-meet-wetsuit',
+    activity: 'snorkel',
+    suit: 'wetsuit',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared wetsuit snorkeling tour that meets at Thingvellir, with underwater photos. Guests are asked to bring a swimsuit and towel.',
+    confirm: 'Confirm parking at P5 and that this listing is the wetsuit option.',
+  },
+  '54996P4': {
+    id: 'vikings-meet-drysuit',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'none',
+    description: 'A shared drysuit snorkeling tour that meets at Thingvellir, with underwater photos included.',
+    confirm: 'Confirm parking at P5 and that this listing is the drysuit option.',
+  },
+  '5590285P1': {
+    id: 'diving-island-drygloves',
+    activity: 'snorkel',
+    suit: 'unknown',
+    meeting: 'self-drive',
+    photos: 'unknown',
+    combo: 'none',
+    description: 'A shared meet-on-location snorkeling tour whose listing highlights drygloves for warm hands. The listing includes snorkeling equipment and entrance fees.',
+    confirm: 'Confirm the Silfra meeting point and whether photos or a specific suit type are included.',
+  },
+  '39217P5': {
+    id: 'diveis-meet-dive',
+    activity: 'dive',
+    suit: 'drysuit',
+    meeting: 'self-drive',
+    photos: 'excluded',
+    combo: 'none',
+    description: 'A shared meet-on-location Silfra dive with a drysuit, full dive equipment and Silfra entrance fee. The listing requires PADI Open Water or equivalent plus recent drysuit diving experience.',
+    confirm: 'Confirm certification, recent drysuit dives, age rules and the Thingvellir meeting point.',
+  },
+  '5590P59': {
+    id: 'arctic-meet-dive',
+    activity: 'dive',
+    suit: 'drysuit',
+    meeting: 'self-drive',
+    photos: 'unknown',
+    combo: 'none',
+    description: 'A shared Silfra scuba tour that meets at Thingvellir. Pickup from Reykjavík is excluded. The listing requires previous drysuit diving experience.',
+    confirm: 'Confirm drysuit certification or logbook proof, age 18+ and the Thingvellir meeting point.',
+  },
+  '5590P38': {
+    id: 'arctic-reykjavik-dive',
+    activity: 'dive',
+    suit: 'drysuit',
+    meeting: 'reykjavik',
+    photos: 'unknown',
+    combo: 'none',
+    description: 'A shared Silfra scuba tour with roundtrip Reykjavík transportation and dive gear. The listing requires previous drysuit diving experience.',
+    confirm: 'Confirm pickup, drysuit certification or logbook proof, and the 24-hour fly-after-dive advice on the listing.',
+  },
+  '50287P21': {
+    id: 'troll-golden-circle-snorkel',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'reykjavik',
+    photos: 'included',
+    combo: 'golden-circle',
+    description: 'A shared Golden Circle day from Reykjavík that includes Silfra snorkeling, a drysuit and free GoPro photos. Pickup is from designated bus stops.',
+    confirm: 'Confirm the Reykjavík bus-stop pickup and that lunch is not included.',
+  },
+  '5502646P29': {
+    id: 'north-escape-private-golden-circle',
+    activity: 'snorkel',
+    suit: 'unknown',
+    meeting: 'reykjavik',
+    photos: 'unknown',
+    combo: 'golden-circle',
+    description: 'A private Golden Circle itinerary from Reykjavík that includes a Silfra snorkeling stop. The listing excludes Silfra snorkeling tickets, so the water activity is not included in the published price.',
+    confirm: 'Confirm that Silfra snorkeling tickets are booked separately and are not included in this private transfer price.',
+  },
+  '5496798P14': {
+    id: 'varen-private-golden-circle',
+    activity: 'snorkel',
+    suit: 'drysuit',
+    meeting: 'reykjavik',
+    photos: 'unknown',
+    combo: 'golden-circle',
+    description: 'A private Golden Circle tour from Reykjavík that includes Silfra snorkeling. The listing says the snorkeling tour is included and that a drysuit is worn.',
+    confirm: 'Confirm group size, pickup location and the Silfra height, weight and medical-form rules on the listing.',
+  },
+  '5590LAVA': {
+    id: 'arctic-lava-tunnel-combo',
+    activity: 'snorkel',
+    suit: 'unknown',
+    meeting: 'optional-pickup',
+    photos: 'included',
+    combo: 'lava-tunnel',
+    description: 'A shared combo of Silfra snorkeling and the Raufarhólshellir lava tunnel, with complimentary underwater photos. Reykjavík transfer is optional.',
+    confirm: 'Confirm whether you selected the Reykjavík transfer or will meet at both locations yourself.',
+  },
+  '54996P21': {
+    id: 'vikings-sky-lagoon-combo',
+    activity: 'snorkel',
+    suit: 'either',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'sky-lagoon',
+    description: 'A self-drive combo of Silfra snorkeling and Sky Lagoon. The listing includes a wetsuit or dry suit, underwater photos and a Sky Lagoon Pure Pass.',
+    confirm: 'Confirm self-drive meeting at Thingvellir and how you will reach Sky Lagoon afterwards.',
+  },
+  '54996P22': {
+    id: 'vikings-flyover-combo',
+    activity: 'snorkel',
+    suit: 'either',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'flyover',
+    description: 'A self-drive combo of Silfra snorkeling and the FlyOver Iceland experience, with a wetsuit or dry suit and underwater photos.',
+    confirm: 'Confirm self-drive meeting at Thingvellir and the FlyOver Iceland timing.',
+  },
+  '54996P23': {
+    id: 'vikings-private-snorkel',
+    activity: 'snorkel',
+    suit: 'either',
+    meeting: 'self-drive',
+    photos: 'included',
+    combo: 'none',
+    description: 'A private meet-on-location snorkeling tour for a group of up to 6, with a wetsuit or dry suit and underwater photos. Transport is not included.',
+    confirm: 'Confirm the group size, Thingvellir meeting point and that this is priced per group.',
+  },
+};
+
+const tours = [];
+const photos = {};
+for (const [code, extra] of Object.entries(editorial)) {
+  const product = selected.products[code];
+  const notes = byCode.get(code);
+  if (!product || !notes) throw new Error(`missing imported product ${code}`);
+  const duration = product.duration?.fromMinutes ?? notes.duration?.fixedDurationInMinutes ?? null;
+  tours.push({
+    id: extra.id,
+    viatorCode: code,
+    title: product.reviewDetails.title,
+    destination: 'silfra',
+    activity: extra.activity,
+    suit: extra.suit,
+    meeting: extra.meeting,
+    tourType: product.reviewDetails.privateTour === true ? 'private' : product.reviewDetails.privateTour === false ? 'shared' : 'unknown',
+    photos: extra.photos,
+    combo: extra.combo,
+    durationMinutes: duration,
+    price: null,
+    rating: null,
+    url: product.productUrl?.split('?')[0] ?? notes.productUrl,
+    supplier: product.reviewDetails.supplier,
+    description: extra.description,
+    confirm: extra.confirm,
+    availability: 'unknown',
+  });
+  if (product.image?.url) photos[code] = product.image.url;
+}
+
+await writeFile(join(projectRoot, 'data/tours.json'), `${JSON.stringify(tours, null, 2)}\n`);
+await writeFile(join(projectRoot, 'data/catalog-tour-photos.json'), `${JSON.stringify(photos, null, 2)}\n`);
+console.log(`Wrote ${tours.length} catalog tours and ${Object.keys(photos).length} listing photos`);

@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-12-25T12:19:36.378Z",
+  "prices": {
+    "50287P18": {
+      "amount": 126,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "39217P7": {
+      "amount": 128,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "5590P56": {
+      "amount": 119.45,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "5590AAITB": {
+      "amount": 189.45,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "54996P16": {
+      "amount": 215,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "54996P15": {
+      "amount": 219,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "54996P5": {
+      "amount": 139,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "54996P4": {
+      "amount": 139,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "5590285P1": {
+      "amount": 154,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "39217P5": {
+      "amount": 279,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "5590P59": {
+      "amount": 257,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "5590P38": {
+      "amount": 301,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "50287P21": {
+      "amount": 265,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "5502646P29": {
+      "amount": 1250,
+      "currency": "USD",
+      "unit": "vehicle"
+    },
+    "5496798P14": {
+      "amount": 981,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "5590LAVA": {
+      "amount": 176.45,
+      "currency": "EUR",
+      "unit": "person"
+    },
+    "54996P21": {
+      "amount": 349,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "54996P22": {
+      "amount": 179,
+      "currency": "USD",
+      "unit": "person"
+    },
+    "54996P23": {
+      "amount": 899,
+      "currency": "USD",
+      "unit": "group"
+    }
+  }
+}
